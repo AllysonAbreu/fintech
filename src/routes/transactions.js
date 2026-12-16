@@ -20,14 +20,13 @@ const sendCreated = (res) => res
        .end();
 
 router.post('/taxes-utilities', (req, res) => {
-       const { status, clientIdentifier } = req.body;
-       logger.log(req.body);
-       logger.log(`Endpoint: /taxes-utilities | status: ${status} | clientIdentifier: ${clientIdentifier}`);
+       const { clientIdentifier } = req.body;
+       logger.log({ event: '/taxes-utilities', clientIdentifier });
 
        const forcedError = typeof clientIdentifier === 'string'
               && clientIdentifier.includes('teste-resiliencia-');
        if (forcedError || shouldReturnRandomError()) {
-              logger.log(`Error returned by /taxes-utilities | status: ${status}`);
+              logger.log({ event: 'error returned by /taxes-utilities' });
               return sendError(res, 'Invalid document number');
        }
 
@@ -36,11 +35,10 @@ router.post('/taxes-utilities', (req, res) => {
 
 router.post('/dda', (req, res) => {
        const { clientDocument } = req.body;
-       logger.log(req.body);
-       logger.log(`Endpoint: /dda | clientDocument: ${clientDocument}`);
+       logger.log({ event: '/dda', clientDocument });
 
        if (shouldReturnRandomError()) {
-              logger.log(`Random error returned by /dda | clientDocument: ${clientDocument}`);
+              logger.log({ event: 'random error returned by /dda', clientDocument });
               return sendError(res, 'Blocked client document');
        }
 
@@ -49,11 +47,10 @@ router.post('/dda', (req, res) => {
 
 router.post('/vehicle-info', (req, res) => {
        const { documentNumber } = req.body;
-       logger.log(req.body);
-       logger.log(`Endpoint: /vehicle-info | documentNumber: ${documentNumber}`);
+       logger.log({ event: '/vehicle-info', documentNumber });
 
        if (shouldReturnRandomError()) {
-              logger.log(`Random error returned by /vehicle-info | documentNumber: ${documentNumber}`);
+              logger.log({ event: 'random error returned by /vehicle-info', documentNumber });
               return sendError(res, 'Blocked document number');
        }
 
@@ -61,15 +58,14 @@ router.post('/vehicle-info', (req, res) => {
 });
 
 router.post('/payment-vehicle', (req, res) => {
-       const { paymentStatus, transactionInfo = {} } = req.body;
+       const { transactionInfo = {} } = req.body;
        const { clientIdentifier } = transactionInfo || {};
-       logger.log(req.body);
-       logger.log(`Endpoint: /payment-vehicle | status: ${paymentStatus}`);
+       logger.log({ event: '/payment-vehicle', clientIdentifier });
 
        const forcedError = typeof clientIdentifier === 'string'
               && clientIdentifier.includes('teste-resiliencia-');
        if (forcedError || shouldReturnRandomError()) {
-              logger.log(`Error returned by /payment-vehicle | status: ${paymentStatus}`);
+              logger.log({ event: 'error returned by /payment-vehicle' });
               return sendError(res, 'Blocked document number');
        }
 

@@ -15,17 +15,7 @@ Instale as dependências:
 npm ci
 ```
 
-Configure a URL completa do serviço OAuth que fornece o token:
-
-```bash
-export TOKEN_EXTERNAL_URL="https://seu-servico/oauth/token"
-```
-
-No PowerShell:
-
-```powershell
-$env:TOKEN_EXTERNAL_URL = "https://seu-servico/oauth/token"
-```
+O token é gerado pelo próprio servidor. Não é necessário configurar um serviço OAuth externo.
 
 Inicie o servidor:
 
@@ -38,16 +28,17 @@ Por padrão, o servidor fica disponível em `http://localhost:3000`. A porta pod
 ## Deploy no Vercel
 
 1. Importe este repositório no Vercel.
-2. Configure `TOKEN_EXTERNAL_URL` nas variáveis de ambiente do projeto, para cada ambiente necessário.
-3. Faça o deploy usando Node.js 22.x.
+2. Faça o deploy usando Node.js 22.x.
 
 O arquivo raiz `index.js` configura e exporta a aplicação Express para o Vercel e só abre um listener local fora desse ambiente. O `vercel.json` publica essa aplicação como uma Function Node e encaminha as rotas do projeto para o Express. A raiz `/` redireciona para `/visualizaLogs`.
+
+O endpoint `/token-external` gera um token Bearer aleatório, mantém o mesmo token por cinco minutos e informa o tempo restante em `expires_in`.
 
 ## Endpoints
 
 | Método | Caminho | Campos JSON utilizados | Comportamento |
 | --- | --- | --- | --- |
-| `POST` | `/token-external` | `client_id`, `client_secret`, `grant_type` | Busca o token no serviço configurado e o reutiliza em cache por até cinco minutos. |
+| `POST` | `/token-external` | — | Gera e retorna um token Bearer, reutilizado por cinco minutos. |
 | `POST` | `/notification-external` | Corpo livre | Registra a notificação recebida e responde `201`. |
 | `POST` | `/taxes-utilities` | `status`, `clientIdentifier` | Simula a operação; pode responder com erro aleatório. |
 | `POST` | `/dda` | `clientDocument` | Simula a operação DDA; pode responder com erro aleatório. |
@@ -57,19 +48,13 @@ O arquivo raiz `index.js` configura e exporta a aplicação Express para o Verce
 
 Os endpoints de operação respondem `201` quando não há erro. Há 50% de chance de erro aleatório nos quatro endpoints de operação. Em `/taxes-utilities` e `/payment-vehicle`, um `clientIdentifier` contendo `teste-resiliencia-` também força um erro.
 
+### Privacidade dos logs
+
+Nomes e documentos são registrados com pelo menos metade dos caracteres mascarados. Tokens, credenciais, identificadores, mensagens e outros campos sensíveis são totalmente ocultados. Os endpoints registram apenas os campos necessários para diagnóstico, não o corpo completo das requisições.
+
 ### Obter token
 
-Envie `client_id`, `client_secret` e `grant_type` no corpo JSON:
-
-```json
-{
-  "client_id": "seu-client-id",
-  "client_secret": "seu-client-secret",
-  "grant_type": "client_credentials"
-}
-```
-
-O servidor encaminha essas credenciais ao endereço definido em `TOKEN_EXTERNAL_URL` usando `application/x-www-form-urlencoded`. O `access_token` é armazenado em cache por até cinco minutos, limitado também pelo `expires_in` informado pelo serviço. Não registre nem versione credenciais ou tokens.
+Envie uma requisição `POST` para `/token-external`. O endpoint não precisa de credenciais no corpo. A resposta contém `access_token`, `token_type`, `expires_in` e `scope`.
 
 ### Resposta de erro simulada
 
@@ -94,9 +79,9 @@ src/
     transactions.js      Endpoints de operações
   services/
     logger.js            Armazenamento de logs em memória
-    tokenService.js      Busca e cache do token
+    tokenService.js      Geração e rotação do token
 ```
 
 ## Observações sobre execução serverless
 
-O cache de token e os logs são mantidos apenas na memória de cada instância. No Vercel, instâncias podem ser encerradas ou escaladas separadamente; portanto, esses dados não são persistentes nem compartilhados entre instâncias.
+O token atual e os logs são mantidos apenas na memória de cada instância. Instâncias distintas no Vercel ou no Render podem gerar tokens diferentes, e reiniciar a instância gera um novo token antes do prazo de cinco minutos.

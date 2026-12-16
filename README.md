@@ -41,7 +41,7 @@ Por padrão, o servidor fica disponível em `http://localhost:3000`. A porta pod
 2. Configure `TOKEN_EXTERNAL_URL` nas variáveis de ambiente do projeto, para cada ambiente necessário.
 3. Faça o deploy usando Node.js 22.x.
 
-O arquivo raiz `index.js` configura e exporta a aplicação Express para o Vercel e só abre um listener local fora desse ambiente. A raiz `/` redireciona para `/visualizaLogs`.
+O arquivo raiz `index.js` configura e exporta a aplicação Express para o Vercel e só abre um listener local fora desse ambiente. O `vercel.json` publica essa aplicação como uma Function Node e encaminha as rotas do projeto para o Express. A raiz `/` redireciona para `/visualizaLogs`.
 
 ## Endpoints
 

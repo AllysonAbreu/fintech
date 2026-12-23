@@ -62,8 +62,8 @@ router.post('/payment-vehicle', (req, res) => {
        //const { clientIdentifier } = transactionInfo || {};
        logger.log({ event: '/payment-vehicle', clientIdentifier });
 
-       const forcedError = typeof clientIdentifier === 'string'
-              && clientIdentifier.includes('teste-resiliencia-');
+       //const forcedError = typeof clientIdentifier === 'string'
+         //     && clientIdentifier.includes('teste-resiliencia-');
        //if (forcedError && shouldReturnRandomError()) {
          //     logger.log({ event: 'error returned by /payment-vehicle' });
            //   return sendError(res, 'Blocked document number');

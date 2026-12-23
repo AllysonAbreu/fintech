@@ -25,7 +25,7 @@ router.post('/taxes-utilities', (req, res) => {
 
        const forcedError = typeof clientIdentifier === 'string'
               && clientIdentifier.includes('teste-resiliencia-');
-       if (forcedError || shouldReturnRandomError()) {
+       if (forcedError && shouldReturnRandomError()) {
               logger.log({ event: 'error returned by /taxes-utilities' });
               return sendError(res, 'Invalid document number');
        }
@@ -64,7 +64,7 @@ router.post('/payment-vehicle', (req, res) => {
 
        const forcedError = typeof clientIdentifier === 'string'
               && clientIdentifier.includes('teste-resiliencia-');
-       if (forcedError || shouldReturnRandomError()) {
+       if (forcedError && shouldReturnRandomError()) {
               logger.log({ event: 'error returned by /payment-vehicle' });
               return sendError(res, 'Blocked document number');
        }

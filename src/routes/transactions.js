@@ -58,16 +58,8 @@ router.post('/vehicle-info', (req, res) => {
 });
 
 router.post('/payment-vehicle', (req, res) => {
-      // const { transactionInfo = {} } = req.body;
        const { clientIdentifier } = 'Req a rota de débitos veiculares';
        logger.log({ event: '/payment-vehicle',  clientIdentifier});
-
-       //const forcedError = typeof clientIdentifier === 'string'
-         //     && clientIdentifier.includes('teste-resiliencia-');
-       //if (forcedError && shouldReturnRandomError()) {
-         //     logger.log({ event: 'error returned by /payment-vehicle' });
-           //   return sendError(res, 'Blocked document number');
-       //}
 
        return sendCreated(res);
 });

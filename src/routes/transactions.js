@@ -58,8 +58,8 @@ router.post('/vehicle-info', (req, res) => {
 });
 
 router.post('/payment-vehicle', (req, res) => {
-       const { transactionInfo = {} } = req.body;
-       const { clientIdentifier } = transactionInfo || {};
+      // const { transactionInfo = {} } = req.body;
+       //const { clientIdentifier } = transactionInfo || {};
        logger.log({ event: '/payment-vehicle', clientIdentifier });
 
        const forcedError = typeof clientIdentifier === 'string'

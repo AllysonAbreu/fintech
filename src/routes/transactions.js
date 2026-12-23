@@ -60,7 +60,7 @@ router.post('/vehicle-info', (req, res) => {
 router.post('/payment-vehicle', (req, res) => {
       // const { transactionInfo = {} } = req.body;
        //const { clientIdentifier } = transactionInfo || {};
-       logger.log({ event: '/payment-vehicle', "Req a rota de débitos veiculares" });
+       logger.log({ event: '/payment-vehicle', 'Req a rota de débitos veiculares' });
 
        //const forcedError = typeof clientIdentifier === 'string'
          //     && clientIdentifier.includes('teste-resiliencia-');

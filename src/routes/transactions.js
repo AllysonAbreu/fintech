@@ -58,8 +58,8 @@ router.post('/vehicle-info', (req, res) => {
 });
 
 router.post('/payment-vehicle', (req, res) => {
-       const { clientIdentifier } = 'Req a rota de débitos veiculares';
-       logger.log({ event: '/payment-vehicle',  clientIdentifier});
+       //const { clientIdentifier } = 'Req a rota de débitos veiculares';
+       //logger.log({ event: '/payment-vehicle',  clientIdentifier});
 
        return sendCreated(res);
 });
